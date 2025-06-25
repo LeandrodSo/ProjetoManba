@@ -1,0 +1,21 @@
+program ProjetoCRUD;
+
+uses
+  Vcl.Forms,
+  FrmPrincipal in 'FrmPrincipal.pas' {FrmInicio},
+  FrmCadastrar in 'FrmCadastrar.pas' {FrmEditaProduto},
+  FrmBuscaCliente in 'FrmBuscaCliente.pas' {Form1},
+  FrmCadastroCliente in 'FrmCadastroCliente.pas' {Form2},
+  FrmBuscaProduto in 'FrmBuscaProduto.pas' {Form3};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TFrmInicio, FrmInicio);
+  Application.CreateForm(TFrmEditaProduto, FrmEditaProduto);
+
+  ;
+  Application.Run;
+end.

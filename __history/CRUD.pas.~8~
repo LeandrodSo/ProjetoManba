@@ -1,0 +1,85 @@
+unit CRUD;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.Grids, Vcl.StdCtrls, Editar,
+  Data.FMTBcd, Data.DB, Data.SqlExpr, System.ImageList, Vcl.ImgList,
+  Data.DBXMySQL, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Error,
+  FireDAC.UI.Intf, FireDAC.Phys.Intf, FireDAC.Stan.Def, FireDAC.Stan.Pool,
+  FireDAC.Stan.Async, FireDAC.Phys, FireDAC.Phys.MySQL, FireDAC.Phys.MySQLDef,
+  FireDAC.VCLUI.Wait, FireDAC.Stan.Param, FireDAC.DatS, FireDAC.DApt.Intf,
+  FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client;
+
+type
+  TFrmInicio = class(TForm)
+    BtnCadastrar: TButton;
+    BtnEditar: TButton;
+    BtnRemover: TButton;
+    BtnLimpar: TButton;
+    StringGrid1: TStringGrid;
+    ImageList1: TImageList;
+    FDConnection1: TFDConnection;
+    FDPhysMySQLDriverLink1: TFDPhysMySQLDriverLink;
+    FDQuery1: TFDQuery;
+    DataSource1: TDataSource;
+    procedure BtnCadastrarClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmInicio: TFrmInicio;
+
+implementation
+
+{$R *.dfm}
+
+
+procedure TFrmInicio.FormCreate(Sender: TObject);
+begin
+  // Conecta ao banco de dados
+  FDConnection1.Connected := True;
+
+  // Configura a consulta SQL
+  FDQuery1.SQL.Text := 'SELECT * FROM sua_tabela'; // Substitua por sua tabela e campos
+  FDQuery1.Open; // Executa a consulta
+
+  // Configura o número de colunas do StringGrid
+  StringGrid1.ColCount := FDQuery1.FieldCount; // Define o número de colunas com base no número de campos
+
+  // Atualiza as colunas do StringGrid automaticamente com base nos campos do FDQuery
+  for var i := 0 to FDQuery1.FieldCount - 1 do
+    StringGrid1.Cells[i, 0] := FDQuery1.Fields[i].FieldName; // Cabeçalhos
+
+  // Preenche as linhas com os dados da consulta
+  FDQuery1.First;
+  var row := 1;
+  while not FDQuery1.Eof do
+  begin
+    for var col := 0 to FDQuery1.FieldCount - 1 do
+      StringGrid1.Cells[col, row] := FDQuery1.Fields[col].AsString;
+    FDQuery1.Next;
+    Inc(row);
+  end;
+end;
+
+
+procedure TFrmInicio.BtnCadastrarClick(Sender: TObject);
+var
+  FrmEditaProduto: TFrmEditaProduto;  // Declarando a variável
+begin
+  // Cria uma nova instância do FrmEditaProduto e exibe
+  FrmEditaProduto := TFrmEditaProduto.Create(Self);
+  FrmEditaProduto.Show;
+end;
+
+end.
+
+
+

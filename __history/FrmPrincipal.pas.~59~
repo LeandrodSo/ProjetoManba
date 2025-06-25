@@ -1,0 +1,101 @@
+unit FrmPrincipal;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.Grids, Vcl.StdCtrls,
+  Data.FMTBcd, Data.DB, Data.SqlExpr, System.ImageList, Vcl.ImgList,
+  Data.DBXMySQL, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Error,
+  FireDAC.UI.Intf, FireDAC.Phys.Intf, FireDAC.Stan.Def, FireDAC.Stan.Pool,
+  FireDAC.Stan.Async, FireDAC.Phys, FireDAC.Phys.MySQL, FireDAC.Phys.MySQLDef,
+  FireDAC.VCLUI.Wait, FireDAC.Stan.Param, FireDAC.DatS, FireDAC.DApt.Intf,
+  FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ButtonGroup,
+  Vcl.Buttons, Vcl.CategoryButtons, Vcl.ExtCtrls, FrmCadastroCliente, FrmBuscaProduto, FrmCadastroProduto;
+
+type
+  TFrmInicio = class(TForm)
+    BtnCadastro: TButton;
+    BtnBusca: TButton;
+    BtnVenda: TButton;
+    BtnTelaCadastroCliente: TButton;
+    BtnTelaCadastroProduto: TButton;
+    BtnTelaBuscaCliente: TButton;
+    BtnTelaBuscaProduto: TButton;
+    procedure BtnCadastroClick(Sender: TObject);
+    procedure FormMouseEnter(Sender: TObject);
+    procedure BtnTelaCadastroClienteClick(Sender: TObject);
+    procedure BtnBuscaClick(Sender: TObject);
+    procedure BtnTelaBuscaProdutoClick(Sender: TObject);
+    procedure BtnTelaCadastroProdutoClick(Sender: TObject);
+
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmInicio: TFrmInicio;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFrmInicio.BtnBuscaClick(Sender: TObject);
+begin
+BtnTelaBuscaCliente.Visible := True;
+BtnTelaBuscaProduto.Visible := True;
+end;
+
+procedure TFrmInicio.BtnCadastroClick(Sender: TObject);
+begin
+BtnTelaCadastroCliente.Visible := True;
+BtnTelaCadastroProduto.Visible := True;
+end;
+
+procedure TFrmInicio.FormMouseEnter(Sender: TObject);
+begin
+BtnTelaCadastroCliente.Visible := False;
+BtnTelaCadastroProduto.Visible := False;
+BtnTelaBuscaCliente.Visible := False;
+BtnTelaBuscaProduto.Visible := False;
+end;
+
+procedure TFrmInicio.BtnTelaBuscaProdutoClick(Sender: TObject);
+begin
+  // Criar a instância do formulário
+  BuscaProduto := TFrmBuscaProduto.Create(Self);  // Altere o nome da variável para o nome que preferir
+  try
+    BuscaProduto.ShowModal;  // Exibe a tela como modal (pode usar Show se quiser uma tela não-modal)
+  finally
+    BuscaProduto.Free;  // Libera os recursos quando o formulário for fechado
+  end;
+end;
+
+procedure TFrmInicio.BtnTelaCadastroClienteClick(Sender: TObject);
+begin
+  // Criar a instância do formulário
+  CadastroCliente := TFrmCadastroCliente.Create(Self);  // Altere o nome da variável para o nome que preferir
+  try
+    CadastroCliente.ShowModal;  // Exibe a tela como modal (pode usar Show se quiser uma tela não-modal)
+  finally
+    CadastroCliente.Free;  // Libera os recursos quando o formulário for fechado
+  end;
+end;
+
+procedure TFrmInicio.BtnTelaCadastroProdutoClick(Sender: TObject);
+begin
+// Criar a instância do formulário
+  CadastroProduto := CadastroProduto.Create(Self);  // Altere o nome da variável para o nome que preferir
+  try
+    CadastroProduto.ShowModal;  // Exibe a tela como modal (pode usar Show se quiser uma tela não-modal)
+  finally
+    CadastroProduto.Free;  // Libera os recursos quando o formulário for fechado
+  end;
+end;
+
+end.
+
+
+

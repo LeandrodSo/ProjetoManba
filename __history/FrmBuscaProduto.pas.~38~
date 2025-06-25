@@ -1,0 +1,121 @@
+unit FrmBuscaProduto;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Error, FireDAC.UI.Intf, FireDAC.Phys.Intf, FireDAC.Stan.Def,
+  FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.Phys, FireDAC.Phys.MySQL,
+  FireDAC.Phys.MySQLDef, FireDAC.VCLUI.Wait, FireDAC.Stan.Param, FireDAC.DatS,
+  FireDAC.DApt.Intf, FireDAC.DApt, Data.DB, FireDAC.Comp.DataSet,
+  FireDAC.Comp.Client, System.ImageList, Vcl.ImgList, Vcl.Grids, Vcl.StdCtrls;
+
+type
+  TFrmBuscaProduto = class(TForm)
+    ImageList1: TImageList;
+    FDConnection1: TFDConnection;
+    FDPhysMySQLDriverLink1: TFDPhysMySQLDriverLink;
+    QBusca: TFDQuery;
+    LblNome: TLabel;
+    GbxCodigo: TGroupBox;
+    GbxValor: TGroupBox;
+    GridProdutos: TStringGrid;
+    BtnPesquisar: TButton;
+    CbxCodigo: TCheckBox;
+    CbxValor: TCheckBox;
+    EdtNome: TEdit;
+    EdtCodigo: TEdit;
+    EdtValor: TEdit;
+    procedure BtnPesquisarClick(Sender: TObject);
+    procedure CbxCodigoClick(Sender: TObject);
+    procedure CbxValorClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  BuscaProduto: TFrmBuscaProduto;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFrmBuscaProduto.BtnPesquisarClick(Sender: TObject);
+begin
+if Trim(EdtNome.Text) <> '' then
+  begin
+    // Adiciona cláusula WHERE com filtro
+    QBusca.SQL.Clear;
+    QBusca.SQL.Add('SELECT id, nome, preco, Quantidade FROM produtos WHERE Nome LIKE :nome');
+    QBusca.ParamByName('nome').AsString := '%' + EdtNome.Text + '%';
+    QBusca.Open;
+    GridProdutos.ColCount := QBusca.FieldCount;
+
+  // Personalizar os cabeçalhos do StringGrid
+  GridProdutos.Cells[0, 0] := 'Codigo';
+  GridProdutos.Cells[1, 0] := 'Nome';
+  GridProdutos.Cells[2, 0] := 'Valor';
+  GridProdutos.Cells[3, 0] := 'Saldo';
+
+  // Definir a quantidade de linhas baseada no número de registros retornados + 1 (para o cabeçalho)
+  GridProdutos.RowCount := QBusca.RecordCount + 1;
+
+  // Preencher as linhas com os dados da consulta
+  QBusca.First;
+  var row := 1;
+  while not QBusca.Eof do
+  begin
+    for var col := 0 to QBusca.FieldCount - 1 do
+      GridProdutos.Cells[col, row] := QBusca.Fields[col].AsString;
+    QBusca.Next;
+    Inc(row);
+  end;
+  end
+  else
+  begin
+  QBusca.SQL.Clear;
+  QBusca.SQL.Add('SELECT * FROM produtos');
+  QBusca.Open;  // Executa a consulta
+
+  // Configurar o número de colunas do StringGrid
+  GridProdutos.ColCount := QBusca.FieldCount;
+
+  // Personalizar os cabeçalhos do StringGrid
+  GridProdutos.Cells[0, 0] := 'Codigo';
+  GridProdutos.Cells[1, 0] := 'Nome';
+  GridProdutos.Cells[2, 0] := 'Valor';
+  GridProdutos.Cells[3, 0] := 'Saldo';
+
+  // Definir a quantidade de linhas baseada no número de registros retornados + 1 (para o cabeçalho)
+  GridProdutos.RowCount := QBusca.RecordCount + 1;
+
+  // Preencher as linhas com os dados da consulta
+  QBusca.First;
+  var row := 1;
+  while not QBusca.Eof do
+  begin
+    for var col := 0 to QBusca.FieldCount - 1 do
+      GridProdutos.Cells[col, row] := QBusca.Fields[col].AsString;
+    QBusca.Next;
+    Inc(row);
+  end;
+  end;
+end;
+
+
+
+procedure TFrmBuscaProduto.CbxCodigoClick(Sender: TObject);
+begin
+CmbCodigo.Enabled := CbxCodigo.Checked;
+end;
+
+
+procedure TFrmBuscaProduto.CbxValorClick(Sender: TObject);
+begin
+CmbValor.Enabled := CbxValor.Checked;
+end;
+
+end.
