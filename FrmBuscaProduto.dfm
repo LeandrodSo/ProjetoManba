@@ -2,7 +2,7 @@ object FrmBuscaProduto: TFrmBuscaProduto
   Left = 0
   Top = 0
   Caption = 'Form3'
-  ClientHeight = 590
+  ClientHeight = 774
   ClientWidth = 1097
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -42,22 +42,13 @@ object FrmBuscaProduto: TFrmBuscaProduto
       TabOrder = 0
     end
   end
-  object GridProdutos: TStringGrid
-    AlignWithMargins = True
-    Left = 8
-    Top = 70
-    Width = 1200
-    Height = 521
-    Color = clHighlight
-    TabOrder = 2
-  end
   object BtnPesquisar: TButton
     Left = 391
     Top = 39
     Width = 75
     Height = 25
     Caption = 'Pesquisar'
-    TabOrder = 3
+    TabOrder = 2
     OnClick = BtnPesquisarClick
   end
   object CbxCodigo: TCheckBox
@@ -65,7 +56,7 @@ object FrmBuscaProduto: TFrmBuscaProduto
     Top = 17
     Width = 97
     Height = 17
-    TabOrder = 4
+    TabOrder = 3
     OnClick = CbxCodigoClick
   end
   object CbxValor: TCheckBox
@@ -73,7 +64,7 @@ object FrmBuscaProduto: TFrmBuscaProduto
     Top = 17
     Width = 97
     Height = 17
-    TabOrder = 5
+    TabOrder = 4
     OnClick = CbxValorClick
   end
   object EdtNome: TEdit
@@ -81,7 +72,7 @@ object FrmBuscaProduto: TFrmBuscaProduto
     Top = 40
     Width = 121
     Height = 23
-    TabOrder = 6
+    TabOrder = 5
   end
   object EdtCodigo: TEdit
     Left = 137
@@ -89,7 +80,56 @@ object FrmBuscaProduto: TFrmBuscaProduto
     Width = 121
     Height = 23
     Enabled = False
+    TabOrder = 6
+  end
+  object DbgProdutos: TDBGrid
+    AlignWithMargins = True
+    Left = 8
+    Top = 69
+    Width = 1033
+    Height = 676
+    DataSource = DsBusca
     TabOrder = 7
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -12
+    TitleFont.Name = 'Segoe UI'
+    TitleFont.Style = []
+    Columns = <
+      item
+        Expanded = False
+        FieldName = 'ID'
+        Title.Caption = 'C'#243'digo'
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NOME'
+        Title.Caption = 'Nome'
+        Width = 180
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'PRECO'
+        Title.Caption = 'Valor'
+        Width = 90
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'SALDO'
+        Title.Caption = 'Saldo'
+        Width = 90
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'CATEGORIA'
+        Title.Caption = 'Categoria'
+        Width = 90
+        Visible = True
+      end>
   end
   object ImageList1: TImageList
     Left = 840
@@ -101,8 +141,8 @@ object FrmBuscaProduto: TFrmBuscaProduto
       'User_Name=root'
       'Server=localhost'
       'DriverID=MySQL')
-    Left = 896
-    Top = 536
+    Left = 944
+    Top = 488
   end
   object FDPhysMySQLDriverLink1: TFDPhysMySQLDriverLink
     VendorLib = 'C:\Users\le_s_\Downloads\libmysql\libmysql.dll'
@@ -114,6 +154,11 @@ object FrmBuscaProduto: TFrmBuscaProduto
     SQL.Strings = (
       '')
     Left = 840
+    Top = 400
+  end
+  object DsBusca: TDataSource
+    DataSet = QBusca
+    Left = 872
     Top = 400
   end
 end

@@ -9,7 +9,8 @@ uses
   FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.Phys, FireDAC.Phys.MySQL,
   FireDAC.Phys.MySQLDef, FireDAC.VCLUI.Wait, FireDAC.Stan.Param, FireDAC.DatS,
   FireDAC.DApt.Intf, FireDAC.DApt, Data.DB, FireDAC.Comp.DataSet,
-  FireDAC.Comp.Client, System.ImageList, Vcl.ImgList, Vcl.Grids, Vcl.StdCtrls;
+  FireDAC.Comp.Client, System.ImageList, Vcl.ImgList, Vcl.Grids, Vcl.StdCtrls,
+  Vcl.DBGrids;
 
 type
   TFrmBuscaProduto = class(TForm)
@@ -20,13 +21,14 @@ type
     LblNome: TLabel;
     GbxCodigo: TGroupBox;
     GbxValor: TGroupBox;
-    GridProdutos: TStringGrid;
     BtnPesquisar: TButton;
     CbxCodigo: TCheckBox;
     CbxValor: TCheckBox;
     EdtNome: TEdit;
     EdtCodigo: TEdit;
     EdtValor: TEdit;
+    DsBusca: TDataSource;
+    DbgProdutos: TDBGrid;
     procedure BtnPesquisarClick(Sender: TObject);
     procedure CbxCodigoClick(Sender: TObject);
     procedure CbxValorClick(Sender: TObject);
@@ -68,30 +70,7 @@ if Trim(EdtCodigo.Text) <> '' then
   end;
 
   Qbusca.Open;
-
-  GridProdutos.ColCount := QBusca.FieldCount;
-
-  // Personalizar os cabeçalhos do StringGrid
-  GridProdutos.Cells[0, 0] := 'Codigo';
-  GridProdutos.Cells[1, 0] := 'Nome';
-  GridProdutos.Cells[2, 0] := 'Valor';
-  GridProdutos.Cells[3, 0] := 'Saldo';
-
-  // Definir a quantidade de linhas baseada no número de registros retornados + 1 (para o cabeçalho)
-  GridProdutos.RowCount := QBusca.RecordCount + 1;
-
-  // Preencher as linhas com os dados da consulta
-  QBusca.First;
-  var row := 1;
-  while not QBusca.Eof do
-  begin
-    for var col := 0 to QBusca.FieldCount - 1 do
-      GridProdutos.Cells[col, row] := QBusca.Fields[col].AsString;
-    QBusca.Next;
-    Inc(row);
-  end;
 end;
-
 
 
 procedure TFrmBuscaProduto.CbxCodigoClick(Sender: TObject);

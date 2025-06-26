@@ -24,16 +24,7 @@ object BuscaCliente: TBuscaCliente
     Width = 121
     Height = 63
     Caption = 'Codigo'
-    TabOrder = 4
-  end
-  object GridClientes: TStringGrid
-    Left = -2
-    Top = 77
-    Width = 1097
-    Height = 521
-    PopupMenu = PpMVisuaizar
-    TabOrder = 0
-    OnMouseUp = GridClientesMouseUp
+    TabOrder = 3
   end
   object BtnPesquisar: TButton
     Left = 262
@@ -41,7 +32,7 @@ object BuscaCliente: TBuscaCliente
     Width = 75
     Height = 25
     Caption = 'Pesquisar'
-    TabOrder = 1
+    TabOrder = 0
     OnClick = BtnPesquisarClick
   end
   object CbxCodigo: TCheckBox
@@ -49,7 +40,7 @@ object BuscaCliente: TBuscaCliente
     Top = 25
     Width = 97
     Height = 17
-    TabOrder = 2
+    TabOrder = 1
     OnClick = CbxCodigoClick
   end
   object EdtNome: TEdit
@@ -57,16 +48,88 @@ object BuscaCliente: TBuscaCliente
     Top = 47
     Width = 121
     Height = 23
-    TabOrder = 3
+    TabOrder = 2
   end
   object EdtCodigo: TEdit
     Left = 135
     Top = 48
     Width = 121
     Height = 23
-    TabOrder = 5
+    TabOrder = 4
   end
-  object QCadastroCliente: TFDQuery
+  object DbgCliente: TDBGrid
+    AlignWithMargins = True
+    Left = 8
+    Top = 88
+    Width = 1105
+    Height = 673
+    BorderStyle = bsNone
+    DataSource = DsCarregaCliente
+    PopupMenu = PpMVisuaizar
+    TabOrder = 5
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -12
+    TitleFont.Name = 'Segoe UI'
+    TitleFont.Style = []
+    Columns = <
+      item
+        Expanded = False
+        FieldName = 'ID'
+        Title.Caption = 'C'#243'digo'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NOME'
+        Title.Caption = 'Nome'
+        Width = 180
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'CPF'
+        Width = 90
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'TELEFONE '
+        Title.Caption = 'Telefone'
+        Width = 120
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'EMAIL'
+        Title.Caption = 'Email'
+        Width = 180
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NACIONALIDADE'
+        Title.Caption = 'Nacionalidade'
+        Width = 90
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'DATA_NASCIMENTO'
+        Title.Caption = 'Data de Nascimento'
+        Width = 120
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'DATA_CADASTRO'
+        Title.Caption = 'Data de Cadastro'
+        Width = 120
+        Visible = True
+      end>
+  end
+  object QCarregaCliente: TFDQuery
     Connection = FDConnection1
     SQL.Strings = (
       '')
@@ -82,8 +145,8 @@ object BuscaCliente: TBuscaCliente
     Left = 688
     Top = 456
   end
-  object DsCadastroCliente: TDataSource
-    DataSet = QCadastroCliente
+  object DsCarregaCliente: TDataSource
+    DataSet = QCarregaCliente
     Left = 712
     Top = 504
   end

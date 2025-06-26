@@ -20,43 +20,43 @@
     Caption = 'C'#243'digo'
   end
   object LblNome: TLabel
-    Left = 184
+    Left = 143
     Top = 8
     Width = 33
     Height = 15
     Caption = 'Nome'
   end
   object LblCPF: TLabel
-    Left = 352
+    Left = 408
     Top = 8
     Width = 21
     Height = 15
     Caption = 'CPF'
   end
   object LblTelefone: TLabel
-    Left = 529
+    Left = 545
     Top = 8
     Width = 45
     Height = 15
     Caption = 'Telefone'
   end
   object LblEmail: TLabel
-    Left = 24
-    Top = 83
+    Left = 143
+    Top = 59
     Width = 29
     Height = 15
     Caption = 'Email'
   end
   object LblNacionalidade: TLabel
-    Left = 184
-    Top = 83
+    Left = 409
+    Top = 59
     Width = 76
     Height = 15
     Caption = 'Nacionalidade'
   end
   object LblNascimento: TLabel
-    Left = 352
-    Top = 83
+    Left = 545
+    Top = 59
     Width = 64
     Height = 15
     Caption = 'Nascimento'
@@ -64,7 +64,7 @@
   object DbeCodigo: TDBEdit
     Left = 24
     Top = 29
-    Width = 121
+    Width = 100
     Height = 23
     DataField = 'ID'
     DataSource = DsAlteraCliente
@@ -72,16 +72,16 @@
     TabOrder = 0
   end
   object DbeNome: TDBEdit
-    Left = 184
+    Left = 143
     Top = 29
-    Width = 121
+    Width = 250
     Height = 23
     DataField = 'NOME'
     DataSource = DsAlteraCliente
     TabOrder = 1
   end
   object DbeTelefone: TDBEdit
-    Left = 529
+    Left = 545
     Top = 29
     Width = 121
     Height = 23
@@ -90,26 +90,26 @@
     TabOrder = 2
   end
   object DbeEmail: TDBEdit
-    Left = 24
-    Top = 104
-    Width = 121
+    Left = 143
+    Top = 80
+    Width = 250
     Height = 23
     DataField = 'EMAIL'
     DataSource = DsAlteraCliente
     TabOrder = 3
   end
   object DbeCPF: TDBEdit
-    Left = 352
+    Left = 408
     Top = 29
-    Width = 121
+    Width = 120
     Height = 23
     DataField = 'CPF'
     DataSource = DsAlteraCliente
     TabOrder = 4
   end
   object DbeNascimento: TDBEdit
-    Left = 352
-    Top = 104
+    Left = 545
+    Top = 80
     Width = 121
     Height = 23
     DataField = 'DATA_NASCIMENTO'
@@ -117,8 +117,8 @@
     TabOrder = 5
   end
   object DbeNacionalidade: TDBEdit
-    Left = 184
-    Top = 104
+    Left = 409
+    Top = 80
     Width = 121
     Height = 23
     DataField = 'NACIONALIDADE'

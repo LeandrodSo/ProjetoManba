@@ -1,0 +1,25 @@
+# Delphi / RAD Studio
+*.dcu
+*.~*
+*.dsk
+*.local
+*.identcache
+*.tvsconfig
+*.map
+*.tds
+*.bak
+*.obj
+*.res
+*.stat
+*.exe
+*.dll
+*.bpl
+*.dcp
+*.lib
+*.dproj.local
+*.dproj.sendtocloud
+*.dproj.env
+__history/
+__recovery/
+.vscode/
+.idea/
