@@ -61,7 +61,7 @@ object BuscaCliente: TBuscaCliente
     AlignWithMargins = True
     Left = 8
     Top = 88
-    Width = 1105
+    Width = 1315
     Height = 673
     BorderStyle = bsNone
     DataSource = DsCarregaCliente
@@ -95,7 +95,7 @@ object BuscaCliente: TBuscaCliente
       end
       item
         Expanded = False
-        FieldName = 'TELEFONE '
+        FieldName = 'TELEFONE'
         Title.Caption = 'Telefone'
         Width = 120
         Visible = True
@@ -123,6 +123,40 @@ object BuscaCliente: TBuscaCliente
       end
       item
         Expanded = False
+        FieldName = 'CEP'
+        Width = 90
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'LOGRADOURO'
+        Title.Caption = 'Logradouro'
+        Width = 270
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'BAIRRO'
+        Title.Caption = 'Bairro'
+        Width = 180
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NUMERO'
+        Title.Caption = 'Numero'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ESTADO'
+        Title.Caption = 'Estado'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
         FieldName = 'DATA_CADASTRO'
         Title.Caption = 'Data de Cadastro'
         Width = 120
@@ -133,8 +167,8 @@ object BuscaCliente: TBuscaCliente
     Connection = FDConnection1
     SQL.Strings = (
       '')
-    Left = 688
-    Top = 504
+    Left = 576
+    Top = 512
   end
   object FDConnection1: TFDConnection
     Params.Strings = (
@@ -162,5 +196,21 @@ object BuscaCliente: TBuscaCliente
       Caption = 'Alterar Cliente'
       OnClick = AlterarCliente1Click
     end
+    object DeletarCliente1: TMenuItem
+      Caption = 'Deletar Cliente'
+      OnClick = DeletarCliente1Click
+    end
+  end
+  object QDeletaCliente: TFDQuery
+    Connection = FDConnection1
+    SQL.Strings = (
+      'DELETE FROM cliente WHERE ID = :ID')
+    Left = 616
+    Top = 512
+    ParamData = <
+      item
+        Name = 'ID'
+        ParamType = ptInput
+      end>
   end
 end

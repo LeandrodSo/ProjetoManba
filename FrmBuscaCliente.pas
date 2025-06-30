@@ -27,9 +27,12 @@ type
     PpMVisuaizar: TPopupMenu;
     AlterarCliente1: TMenuItem;
     DbgCliente: TDBGrid;
+    DeletarCliente1: TMenuItem;
+    QDeletaCliente: TFDQuery;
     procedure BtnPesquisarClick(Sender: TObject);
     procedure CbxCodigoClick(Sender: TObject);
     procedure AlterarCliente1Click(Sender: TObject);
+    procedure DeletarCliente1Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -81,10 +84,19 @@ begin
 end;
 
 procedure TBuscaCliente.BtnPesquisarClick(Sender: TObject);
+var
+teste: string;
 begin
 QCarregaCliente.Close;
 QCarregaCliente.SQL.Clear;
-QCarregaCliente.SQL.Add('SELECT * FROM cliente WHERE 1=1');
+QCarregaCliente.SQL.Add(
+  'SELECT c.id, c.nome, c.telefone, c.email, c.data_cadastro, c.cpf, ' +
+  'c.data_nascimento, c.nacionalidade, ' +
+  'e.cep, e.logradouro, e.bairro, e.estado, e.numero ' +
+  'FROM cliente c ' +
+  'LEFT JOIN endereco e ON e.id_cliente = c.id ' +
+  'WHERE 1=1'
+);
 
 if Trim(EdtCodigo.Text) <> '' then
   begin
@@ -97,7 +109,6 @@ if Trim(EdtCodigo.Text) <> '' then
     QCarregaCliente.SQL.Add('AND NOME LIKE :NOME');
     QCarregaCliente.ParamByName('NOME').AsString := '%' + Trim(EdtNome.Text) + '%';
   end;
-
 QCarregaCliente.Open;
 end;
 
@@ -107,5 +118,17 @@ EdtCodigo.Enabled := CbxCodigo.Checked;
 if not CbxCodigo.Checked then
 EdtCodigo.Text := EmptyStr;
 end;
+
+procedure TBuscaCliente.DeletarCliente1Click(Sender: TObject);
+begin
+  // Verifica se há um registro selecionado
+  if not QCarregaCliente.IsEmpty then
+  begin
+    QDeletaCliente.Close;
+    QDeletaCliente.ParamByName('ID').AsInteger := QCarregaCliente.FieldByName('ID').AsInteger;
+    QDeletaCliente.ExecSQL;
+    BtnPesquisarClick(Self);
+    end;
+  end;
 
 end.

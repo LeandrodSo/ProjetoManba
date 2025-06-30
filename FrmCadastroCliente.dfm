@@ -53,6 +53,41 @@ object FrmCadastroCliente: TFrmCadastroCliente
     Height = 15
     Caption = 'CPF'
   end
+  object Label1: TLabel
+    Left = 168
+    Top = 158
+    Width = 62
+    Height = 15
+    Caption = 'Logradouro'
+  end
+  object Label2: TLabel
+    Left = 8
+    Top = 157
+    Width = 21
+    Height = 15
+    Caption = 'CEP'
+  end
+  object Label3: TLabel
+    Left = 330
+    Top = 158
+    Width = 31
+    Height = 15
+    Caption = 'Bairro'
+  end
+  object Label4: TLabel
+    Left = 488
+    Top = 158
+    Width = 35
+    Height = 15
+    Caption = 'Estado'
+  end
+  object Label5: TLabel
+    Left = 640
+    Top = 158
+    Width = 44
+    Height = 15
+    Caption = 'N'#250'mero'
+  end
   object EdtNome: TEdit
     Left = 8
     Top = 48
@@ -71,7 +106,7 @@ object FrmCadastroCliente: TFrmCadastroCliente
   end
   object EdtTelefone: TEdit
     Left = 328
-    Top = 112
+    Top = 113
     Width = 121
     Height = 23
     TabOrder = 2
@@ -79,7 +114,7 @@ object FrmCadastroCliente: TFrmCadastroCliente
   end
   object BtnCadastroCliente: TButton
     Left = 8
-    Top = 152
+    Top = 240
     Width = 75
     Height = 25
     Caption = 'Cadastrar'
@@ -109,6 +144,55 @@ object FrmCadastroCliente: TFrmCadastroCliente
     Height = 23
     TabOrder = 6
     OnKeyPress = EdtCPFKeyPress
+  end
+  object EdtCEP: TEdit
+    Left = 8
+    Top = 179
+    Width = 121
+    Height = 23
+    TabOrder = 7
+    OnKeyPress = EdtCEPKeyPress
+  end
+  object EdtLogradouro: TEdit
+    Left = 169
+    Top = 179
+    Width = 121
+    Height = 23
+    TabOrder = 8
+    OnKeyPress = EdtLogradouroKeyPress
+  end
+  object EdtEstado: TEdit
+    Left = 488
+    Top = 179
+    Width = 121
+    Height = 23
+    TabOrder = 9
+    OnKeyPress = EdtEstadoKeyPress
+  end
+  object EdtBairro: TEdit
+    Left = 330
+    Top = 179
+    Width = 121
+    Height = 23
+    TabOrder = 10
+    OnKeyPress = EdtBairroKeyPress
+  end
+  object BtnBuscaCep: TButton
+    Left = 118
+    Top = 240
+    Width = 75
+    Height = 25
+    Caption = 'Buscar CEP'
+    TabOrder = 11
+    OnClick = BtnBuscaCepClick
+  end
+  object EdtNumero: TEdit
+    Left = 640
+    Top = 179
+    Width = 121
+    Height = 23
+    TabOrder = 12
+    OnKeyPress = EdtNumeroKeyPress
   end
   object FDPhysMySQLDriverLink1: TFDPhysMySQLDriverLink
     VendorLib = 'C:\Users\le_s_\Downloads\libmysql\libmysql.dll'
@@ -162,5 +246,49 @@ object FrmCadastroCliente: TFrmCadastroCliente
         Name = 'NACIONALIDADE'
         ParamType = ptInput
       end>
+  end
+  object QInseriEndereco: TFDQuery
+    Connection = FDConnection1
+    SQL.Strings = (
+      
+        'INSERT INTO endereco (id_cliente, cep, bairro, estado, logradour' +
+        'o, numero)'
+      
+        'VALUES (:ID_CLIENTE, :CEP, :BAIRRO, :ESTADO, :LOGRADOURO, :NUMER' +
+        'O)')
+    Left = 744
+    Top = 392
+    ParamData = <
+      item
+        Name = 'ID_CLIENTE'
+        ParamType = ptInput
+      end
+      item
+        Name = 'CEP'
+        ParamType = ptInput
+      end
+      item
+        Name = 'BAIRRO'
+        ParamType = ptInput
+      end
+      item
+        Name = 'ESTADO'
+        ParamType = ptInput
+      end
+      item
+        Name = 'LOGRADOURO'
+        ParamType = ptInput
+      end
+      item
+        Name = 'NUMERO'
+        ParamType = ptInput
+      end>
+  end
+  object QRecuperaID: TFDQuery
+    Connection = FDConnection1
+    SQL.Strings = (
+      'SELECT LAST_INSERT_ID() AS ID')
+    Left = 720
+    Top = 392
   end
 end

@@ -9,7 +9,8 @@ uses
   FireDAC.Phys.Intf, FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async,
   FireDAC.Phys, FireDAC.Phys.MySQL, FireDAC.VCLUI.Wait, FireDAC.Stan.Param,
   FireDAC.DatS, FireDAC.DApt.Intf, FireDAC.DApt, Data.DB, FireDAC.Comp.DataSet,
-  FireDAC.Comp.Client;
+  FireDAC.Comp.Client, System.Net.HttpClient, System.JSON, System.Net.HttpClientComponent;
+
 
 type
   TFrmCadastroCliente = class(TForm)
@@ -29,6 +30,19 @@ type
     EdtNacionalidade: TEdit;
     LblCPF: TLabel;
     EdtCPF: TEdit;
+    EdtCEP: TEdit;
+    EdtLogradouro: TEdit;
+    EdtEstado: TEdit;
+    EdtBairro: TEdit;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    BtnBuscaCep: TButton;
+    QInseriEndereco: TFDQuery;
+    QRecuperaID: TFDQuery;
+    Label5: TLabel;
+    EdtNumero: TEdit;
     procedure BtnCadastroClienteClick(Sender: TObject);
     procedure EdtNomeKeyPress(Sender: TObject; var Key: Char);
     procedure EdtEmailKeyPress(Sender: TObject; var Key: Char);
@@ -36,7 +50,14 @@ type
     procedure EdtNacionalidadeKeyPress(Sender: TObject; var Key: Char);
     procedure EdtNascimentoKeyPress(Sender: TObject; var Key: Char);
     procedure EdtTelefoneKeyPress(Sender: TObject; var Key: Char);
+    procedure BtnBuscaCepClick(Sender: TObject);
+    procedure EdtLogradouroKeyPress(Sender: TObject; var Key: Char);
+    procedure EdtBairroKeyPress(Sender: TObject; var Key: Char);
+    procedure EdtEstadoKeyPress(Sender: TObject; var Key: Char);
+    procedure EdtNumeroKeyPress(Sender: TObject; var Key: Char);
+    procedure EdtCEPKeyPress(Sender: TObject; var Key: Char);
   private
+    procedure BuscarEnderecoPeloCEP;
     { Private declarations }
   public
     { Public declarations }
@@ -49,7 +70,14 @@ implementation
 
 {$R *.dfm}
 
+procedure TFrmCadastroCliente.BtnBuscaCepClick(Sender: TObject);
+begin
+  BuscarEnderecoPeloCEP;
+end;
+
 procedure TFrmCadastroCliente.BtnCadastroClienteClick(Sender: TObject);
+var
+LUltimoID: string;
 begin
   // Verifica se os campos estão preenchidos
   if (EdtNome.Text = EmptyStr) or (EdtTelefone.Text = EmptyStr) or (EdtEmail.Text = EmptyStr) then
@@ -65,10 +93,21 @@ begin
   QInserir.ParamByName('DATA_NASCIMENTO').AsDate := StrToDate(EdtNascimento.Text);
   QInserir.ParamByName('NACIONALIDADE').AsString := EdtNacionalidade.Text;
 
-
   // Executa a consulta de inserção
   try
     QInserir.ExecSQL; // Executa o comando INSERT
+    QrecuperaID.Close;
+    QRecuperaID.Open;
+    LUltimoID := QRecuperaID.FieldByName('ID').AsString;
+    QInseriEndereco.ParamByName('ID_CLIENTE').AsString := LUltimoID;
+    QInseriEndereco.ParamByName('CEP').AsString := EdtCEP.Text;
+    QInseriEndereco.ParamByName('LOGRADOURO').AsString := EdtLogradouro.Text;
+    QInseriEndereco.ParamByName('BAIRRO').AsString := EdtBairro.Text;
+    QInseriEndereco.ParamByName('ESTADO').AsString := EdtEstado.Text;
+    QInseriEndereco.ParamByName('NUMERO').AsString := EdtNumero.Text;
+    QInseriEndereco.ExecSQL;
+
+
     ShowMessage('Cliente cadastrado com sucesso!');
   except
     on E: Exception do
@@ -78,6 +117,31 @@ begin
   EdtNome.Clear;
   EdtTelefone.Clear;
   EdtEmail.Clear;
+  EdtCPF.Clear;
+  EdtNascimento.Clear;
+  EdtNacionalidade.Clear;
+  EdtCEP.Clear;
+  EdtLogradouro.Clear;
+  EdtBairro.Clear;
+  EdtEmail.Clear;
+  EdtEstado.Clear;
+  EdtNumero.Clear;
+end;
+
+procedure TFrmCadastroCliente.EdtBairroKeyPress(Sender: TObject; var Key: Char);
+begin
+if Key = #13 then // 13 é o código da tecla Enter
+  begin
+    EdtEstado.SetFocus;
+  end;
+end;
+
+procedure TFrmCadastroCliente.EdtCEPKeyPress(Sender: TObject; var Key: Char);
+begin
+if Key = #13 then // 13 é o código da tecla Enter
+  begin
+    EdtLogradouro.SetFocus;
+  end;
 end;
 
 procedure TFrmCadastroCliente.EdtCPFKeyPress(Sender: TObject; var Key: Char);
@@ -93,6 +157,23 @@ begin
  if Key = #13 then // 13 é o código da tecla Enter
   begin
     EdtCPF.SetFocus;
+  end;
+end;
+
+procedure TFrmCadastroCliente.EdtEstadoKeyPress(Sender: TObject; var Key: Char);
+begin
+if Key = #13 then // 13 é o código da tecla Enter
+  begin
+    EdtNumero.SetFocus;
+  end;
+end;
+
+procedure TFrmCadastroCliente.EdtLogradouroKeyPress(Sender: TObject;
+  var Key: Char);
+begin
+if Key = #13 then // 13 é o código da tecla Enter
+  begin
+    EdtBairro.SetFocus;
   end;
 end;
 
@@ -121,12 +202,53 @@ begin
     EdtEmail.SetFocus;
   end;
 end;
+
+procedure TFrmCadastroCliente.EdtNumeroKeyPress(Sender: TObject; var Key: Char);
+begin
+if Key = #13 then // 13 é o código da tecla Enter
+  begin
+    BtnCadastroCliente.SetFocus;
+  end;
+end;
+
 procedure TFrmCadastroCliente.EdtTelefoneKeyPress(Sender: TObject;
   var Key: Char);
 begin
  if Key = #13 then // 13 é o código da tecla Enter
   begin
-    BtnCadastroCliente.SetFocus;
+    EdtCEP.SetFocus;
+  end;
+end;
+
+procedure TFrmCadastroCliente.BuscarEnderecoPeloCEP;
+var
+  HttpClient: TNetHTTPClient;
+  Resposta: string;
+  Json: TJSONObject;
+  CEP: string;
+begin
+  CEP := Trim(EdtCEP.Text);
+  if CEP = '' then Exit;
+
+  HttpClient := TNetHTTPClient.Create(nil);
+  try
+    try
+      Resposta := HttpClient.Get('https://viacep.com.br/ws/' + CEP + '/json/').ContentAsString;
+      Json := TJSONObject.ParseJSONValue(Resposta) as TJSONObject;
+
+      if Assigned(Json) then
+      begin
+        EdtLogradouro.Text := Json.GetValue<string>('logradouro');
+        EdtBairro.Text     := Json.GetValue<string>('bairro');
+        EdtEstado.Text         := Json.GetValue<string>('uf');
+        Json.Free;
+      end;
+    except
+      on E: Exception do
+        ShowMessage('Erro ao consultar CEP: ' + E.Message);
+    end;
+  finally
+    HttpClient.Free;
   end;
 end;
 
