@@ -123,29 +123,11 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="FrmLogin.pas">
+            <Form>TFrmLogin</Form>
+        </DCCReference>
         <DCCReference Include="FrmPrincipal.pas">
             <Form>FrmInicio</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="FrmBuscaCliente.pas">
-            <Form>Form1</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="FrmCadastroCliente.pas">
-            <Form>Form2</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="FrmBuscaProduto.pas">
-            <Form>Form3</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="FrmCadastroProduto.pas">
-            <Form>Form4</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="FrmAlteraCliente.pas">
-            <Form>AlteraCliente</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>

@@ -10,7 +10,8 @@ uses
   FireDAC.Phys.MySQLDef, FireDAC.VCLUI.Wait, FireDAC.Stan.Param, FireDAC.DatS,
   FireDAC.DApt.Intf, FireDAC.DApt, Data.DB, FireDAC.Comp.DataSet, FrmAlteraCliente,
   FireDAC.Comp.Client, System.ImageList, Vcl.ImgList, Vcl.Grids, Vcl.StdCtrls,
-  Vcl.Menus, Vcl.DBGrids;
+  Vcl.Menus, Vcl.DBGrids, Vcl.VirtualImageList, Vcl.BaseImageCollection,
+  Vcl.ImageCollection;
 
 type
   TBuscaCliente = class(TForm)
@@ -26,9 +27,9 @@ type
     EdtCodigo: TEdit;
     PpMVisuaizar: TPopupMenu;
     AlterarCliente1: TMenuItem;
-    DbgCliente: TDBGrid;
     DeletarCliente1: TMenuItem;
     QDeletaCliente: TFDQuery;
+    DbgCliente: TDBGrid;
     procedure BtnPesquisarClick(Sender: TObject);
     procedure CbxCodigoClick(Sender: TObject);
     procedure AlterarCliente1Click(Sender: TObject);

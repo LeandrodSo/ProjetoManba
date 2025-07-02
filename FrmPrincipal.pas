@@ -11,7 +11,8 @@ uses
   FireDAC.Stan.Async, FireDAC.Phys, FireDAC.Phys.MySQL, FireDAC.Phys.MySQLDef,
   FireDAC.VCLUI.Wait, FireDAC.Stan.Param, FireDAC.DatS, FireDAC.DApt.Intf,
   FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ButtonGroup,
-  Vcl.Buttons, Vcl.CategoryButtons, Vcl.ExtCtrls, FrmCadastroCliente, FrmBuscaProduto, FrmCadastroProduto, FrmBuscaCliente;
+  Vcl.Buttons, Vcl.CategoryButtons, Vcl.ExtCtrls, FrmCadastroCliente, FrmBuscaProduto, FrmCadastroProduto, FrmBuscaCliente,
+  Vcl.BaseImageCollection, Vcl.ImageCollection, Vcl.VirtualImageList;
 
 type
     TFrmInicio = class(TForm)
@@ -22,7 +23,8 @@ type
     BtnTelaCadastroProduto: TButton;
     BtnTelaBuscaCliente: TButton;
     BtnTelaBuscaProduto: TButton;
-    ImageList1: TImageList;
+    VirtualImageList1: TVirtualImageList;
+    ImageCollection1: TImageCollection;
     procedure BtnCadastroClick(Sender: TObject);
     procedure FormMouseEnter(Sender: TObject);
     procedure BtnTelaCadastroClienteClick(Sender: TObject);

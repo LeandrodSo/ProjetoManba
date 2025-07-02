@@ -1,0 +1,29 @@
+﻿program ProjetoCRUD;
+
+uses
+  Vcl.Forms,
+  Vcl.Dialogs,
+  FrmLogin in 'FrmLogin.pas' {TFrmLogin},
+  FrmPrincipal in 'FrmPrincipal.pas' {FrmInicio};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+
+  // Cria o form de login manualmente
+  with TFrmLogin.Create(nil) do
+  try
+    if ShowModal = 1 then
+    begin
+      // Se login foi OK, inicia o form principal
+      Application.CreateForm(TFrmInicio, FrmInicio);
+      Application.Run;
+    end
+    else
+      Application.Terminate;
+  finally
+    Free; // libera o form de login
+  end;
+end.

@@ -60,7 +60,7 @@ object BuscaCliente: TBuscaCliente
   object DbgCliente: TDBGrid
     AlignWithMargins = True
     Left = 8
-    Top = 88
+    Top = 77
     Width = 1315
     Height = 673
     BorderStyle = bsNone
@@ -176,8 +176,8 @@ object BuscaCliente: TBuscaCliente
       'Database=produtosdb'
       'DriverID=MySQL')
     Connected = True
-    Left = 688
-    Top = 456
+    Left = 720
+    Top = 384
   end
   object DsCarregaCliente: TDataSource
     DataSet = QCarregaCliente
@@ -190,14 +190,19 @@ object BuscaCliente: TBuscaCliente
     Top = 552
   end
   object PpMVisuaizar: TPopupMenu
+    Images = FrmInicio.VirtualImageList1
     Left = 784
     Top = 504
     object AlterarCliente1: TMenuItem
       Caption = 'Alterar Cliente'
+      ImageIndex = 1
+      ImageName = 'edit'
       OnClick = AlterarCliente1Click
     end
     object DeletarCliente1: TMenuItem
       Caption = 'Deletar Cliente'
+      ImageIndex = 0
+      ImageName = 'minus'
       OnClick = DeletarCliente1Click
     end
   end

@@ -1,0 +1,289 @@
+object BuscaCliente: TBuscaCliente
+  Left = 0
+  Top = 0
+  Caption = 'Form1'
+  ClientHeight = 873
+  ClientWidth = 1331
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  TextHeight = 15
+  object LblNome: TLabel
+    Left = 8
+    Top = 26
+    Width = 33
+    Height = 15
+    Caption = 'Nome'
+  end
+  object GbxCodigo: TGroupBox
+    Left = 135
+    Top = 8
+    Width = 121
+    Height = 63
+    Caption = 'Codigo'
+    TabOrder = 3
+  end
+  object BtnPesquisar: TButton
+    Left = 262
+    Top = 46
+    Width = 75
+    Height = 25
+    Caption = 'Pesquisar'
+    TabOrder = 0
+    OnClick = BtnPesquisarClick
+  end
+  object CbxCodigo: TCheckBox
+    Left = 135
+    Top = 25
+    Width = 97
+    Height = 17
+    TabOrder = 1
+    OnClick = CbxCodigoClick
+  end
+  object EdtNome: TEdit
+    Left = 8
+    Top = 47
+    Width = 121
+    Height = 23
+    TabOrder = 2
+  end
+  object EdtCodigo: TEdit
+    Left = 135
+    Top = 48
+    Width = 121
+    Height = 23
+    TabOrder = 4
+  end
+  object DbgCliente: TDBGrid
+    AlignWithMargins = True
+    Left = 8
+    Top = 88
+    Width = 1315
+    Height = 673
+    BorderStyle = bsNone
+    DataSource = DsCarregaCliente
+    PopupMenu = PpMVisuaizar
+    TabOrder = 5
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -12
+    TitleFont.Name = 'Segoe UI'
+    TitleFont.Style = []
+    Columns = <
+      item
+        Expanded = False
+        FieldName = 'ID'
+        Title.Caption = 'C'#243'digo'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NOME'
+        Title.Caption = 'Nome'
+        Width = 180
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'CPF'
+        Width = 90
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'TELEFONE'
+        Title.Caption = 'Telefone'
+        Width = 120
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'EMAIL'
+        Title.Caption = 'Email'
+        Width = 180
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NACIONALIDADE'
+        Title.Caption = 'Nacionalidade'
+        Width = 90
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'DATA_NASCIMENTO'
+        Title.Caption = 'Data de Nascimento'
+        Width = 120
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'CEP'
+        Width = 90
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'LOGRADOURO'
+        Title.Caption = 'Logradouro'
+        Width = 270
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'BAIRRO'
+        Title.Caption = 'Bairro'
+        Width = 180
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'NUMERO'
+        Title.Caption = 'Numero'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'ESTADO'
+        Title.Caption = 'Estado'
+        Width = 50
+        Visible = True
+      end
+      item
+        Expanded = False
+        FieldName = 'DATA_CADASTRO'
+        Title.Caption = 'Data de Cadastro'
+        Width = 120
+        Visible = True
+      end>
+  end
+  object QCarregaCliente: TFDQuery
+    Connection = FDConnection1
+    SQL.Strings = (
+      '')
+    Left = 576
+    Top = 512
+  end
+  object FDConnection1: TFDConnection
+    Params.Strings = (
+      'User_Name=root'
+      'Database=produtosdb'
+      'DriverID=MySQL')
+    Connected = True
+    Left = 688
+    Top = 456
+  end
+  object DsCarregaCliente: TDataSource
+    DataSet = QCarregaCliente
+    Left = 712
+    Top = 504
+  end
+  object FDPhysMySQLDriverLink1: TFDPhysMySQLDriverLink
+    VendorLib = 'C:\Users\le_s_\Downloads\libmysql\libmysql.dll'
+    Left = 688
+    Top = 552
+  end
+  object PpMVisuaizar: TPopupMenu
+    Images = VirtualImageList1
+    Left = 784
+    Top = 504
+    object AlterarCliente1: TMenuItem
+      Caption = 'Alterar Cliente'
+      ImageIndex = 1
+      OnClick = AlterarCliente1Click
+    end
+    object DeletarCliente1: TMenuItem
+      Caption = 'Deletar Cliente'
+      ImageIndex = 0
+      ImageName = 'minus'
+      OnClick = DeletarCliente1Click
+    end
+  end
+  object QDeletaCliente: TFDQuery
+    Connection = FDConnection1
+    SQL.Strings = (
+      'DELETE FROM cliente WHERE ID = :ID')
+    Left = 616
+    Top = 512
+    ParamData = <
+      item
+        Name = 'ID'
+        ParamType = ptInput
+      end>
+  end
+  object ImageCollection1: TImageCollection
+    Images = <
+      item
+        Name = 'Remover'
+        SourceImages = <
+          item
+            Image.Data = {
+              89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+              61000000097048597300000EC300000EC301C76FA8640000001974455874536F
+              667477617265007777772E696E6B73636170652E6F72679BEE3C1A0000014949
+              444154388D9D933F4B426114C67FE7BD2628F7B6DCBD9C3368C9BD4C1797263F
+              8105EDF63102A10817FD04B63405A6D02A2434A8B35F2089FC1328D7D3E04D4C
+              2DBC3ED3CBE1FC9EF31C38AFB0A4FEC9F121462E8094400C40A10BD4986AC979
+              796D2DF6CBCF43B3F1F0A0172DA05C0166D9D8970752B4DD615E2AEDF1DC40B3
+              F1F0E03DFA0424FF009755B7DD51462AEDB10118F4A2850030C0D9E03D720320
+              FECE6F8015C000C04339325872B9050C60A948CEA0A4B6800110341D02D9039D
+              1777CEB34824B216D0AF1193C787C5D27E08547F7585C3E0ECAE1FE9792B9ED2
+              4F26DAC041D0F8BE5A0678DE124655AB86A99680956C1BC8136395CDECB6A518
+              1817EE9D7AA363006C779807EA1BC34ACDFE985E83FF69A4D21EDBEE28037AC7
+              FFEB7808B7F6E73423CDE664166449FDD3445C457282A64162FEC8AEAA56C558
+              65A7DEE82CF67F034D106C0A5E91DBC20000000049454E44AE426082}
+          end>
+      end
+      item
+        Name = 'minus'
+        SourceImages = <
+          item
+            Image.Data = {
+              89504E470D0A1A0A0000000D4948445200000020000000200806000000737A7A
+              F4000000097048597300000EC300000EC301C76FA8640000001974455874536F
+              667477617265007777772E696E6B73636170652E6F72679BEE3C1A000002A249
+              4441545885C5974D48945114869F73471D1DC79FA8C436912211452986864830
+              59104EAD5CB46811EDDBB5E907B26811BAC865FB164910D4A692046D0A142CC7
+              3294882C4117A1562ACE8C8E36F7B450271D1DFCF267E6DD5DCEB9E779EFC7FD
+              EEBD4770A889DADABC1C77F4BC22750AE5020780C2A5F094C0B0423FA29D7373
+              EE177BBBBA669CD4958D12C2278FEFB399D2087209F038F41B015AAD8D351704
+              FA863665406B6A72429E3F3744B9AA90EB109CA80581965CF7E46D691B8A3A36
+              30EDAB2C33C6F51438BA4970A2BA454C83B7A3676C4303215F55851A5E0145DB
+              045F94328AAA3F2FD03B90D4C0D2CABBB61DFE4F2322A67AE5973071833E5FB6
+              71B99EEC201C60BFAA7DA6F565EE350642AEF04D948A1D842FAB261CDD756779
+              20B0F8AB69A6F9BA85DDFEBF9A8F610F177606BF19009B298D29840364B930D7
+              00E457FD89FCACA8FD81F343665B24108ED848B1714763E7520D0750C8CD118F
+              DF2852976A785C86D346A13C6D06E0981128491B5E29CD00F2932688E079F010
+              73F0D0A6EADB2F9F895CB90CAAC9520A4CB2485CC9273B986A37CC9199BAAA09
+              60CFA6295BD3B851184E131C84EF46E063DA0C58E9378876A6CD80D0616663B3
+              CF4142A967139EB5E1365314180C813E4EB501151E150506438BB7A18D35030B
+              29E447632E6982A5074941A06F48A025657895FB85EDEF86E3060072A7ED2DE0
+              6D0AF0DDDEECDF7797077103120C2E88980B28A33B081F11310D2B7B845547B1
+              B7A3670C55FF0E991841F127F6066BEE82BC40EF80AAAD04DE6C23BC5BC454E7
+              BD7E3F981858F732CA0F047F7ADD9367059A80F92D80E751B9E7DD1D39B55E57
+              040E9AD3A93355A52ECB75818BCE1FAE1242B435E692A6E5DD9E34D3594118F7
+              1DF1E688C70F52274285A225AC6ACF6558B11FC0748633E65E16B77F0A3BA9FB
+              172BB5E93184AC03280000000049454E44AE426082}
+          end>
+      end>
+    Left = 192
+    Top = 512
+  end
+  object VirtualImageList1: TVirtualImageList
+    Images = <
+      item
+        CollectionIndex = 1
+        CollectionName = 'minus'
+        Name = 'minus'
+      end>
+    ImageCollection = ImageCollection1
+    Left = 112
+    Top = 584
+  end
+end

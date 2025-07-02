@@ -131,10 +131,6 @@ object FrmBuscaProduto: TFrmBuscaProduto
         Visible = True
       end>
   end
-  object ImageList1: TImageList
-    Left = 840
-    Top = 480
-  end
   object FDConnection1: TFDConnection
     Params.Strings = (
       'Database=produtosDB'
