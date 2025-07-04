@@ -123,11 +123,37 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="FrmAlteraCliente.pas">
+            <Form>FrmAlteraCliente</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="FrmBuscaCliente.pas">
+            <Form>BuscaCliente</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="FrmBuscaProduto.pas">
+            <Form>FrmBuscaProduto</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="FrmCadastrar.pas">
+            <Form>FrmEditaProduto</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="FrmCadastroCliente.pas">
+            <Form>FrmCadastroCliente</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="FrmCadastroProduto.pas">
+            <Form>FrmCadastroProduto</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <DCCReference Include="FrmLogin.pas">
-            <Form>TFrmLogin</Form>
+            <Form>FrmLogin</Form>
+            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="FrmPrincipal.pas">
             <Form>FrmInicio</Form>
+            <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
@@ -1112,6 +1138,7 @@
                 <Platform value="Win32">True</Platform>
                 <Platform value="Win64">True</Platform>
             </Platforms>
+            <ModelSupport>False</ModelSupport>
         </BorlandProject>
         <ProjectFileVersion>12</ProjectFileVersion>
     </ProjectExtensions>

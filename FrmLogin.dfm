@@ -31,6 +31,7 @@ object FrmLogin: TFrmLogin
     Width = 121
     Height = 23
     TabOrder = 0
+    OnKeyPress = EdtUsuarioKeyPress
   end
   object EdtSenha: TEdit
     Left = 456
@@ -38,15 +39,16 @@ object FrmLogin: TFrmLogin
     Width = 121
     Height = 23
     TabOrder = 1
+    OnKeyPress = EdtSenhaKeyPress
   end
-  object Button1: TButton
+  object BtnLogin: TButton
     Left = 480
     Top = 432
     Width = 75
     Height = 25
     Caption = 'Entrar'
     TabOrder = 2
-    OnClick = Button1Click
+    OnClick = BtnLoginClick
   end
   object QLogin: TFDQuery
     Connection = FDConnection1
@@ -58,7 +60,6 @@ object FrmLogin: TFrmLogin
       'User_Name=root'
       'Database=produtosdb'
       'DriverID=MySQL')
-    Connected = True
     Left = 848
     Top = 352
   end

@@ -16,26 +16,32 @@
     <Transaction>2025/03/26 22:46:18.000.281,C:\Users\le_s_\Desktop\CRUD\Unit1.pas=C:\Users\le_s_\Desktop\CRUD\FrmBuscaCliente.pas</Transaction>
     <Transaction>2025/03/26 22:46:18.000.281,C:\Users\le_s_\Desktop\CRUD\Unit1.dfm=C:\Users\le_s_\Desktop\CRUD\FrmBuscaCliente.dfm</Transaction>
     <Transaction>2025/03/28 00:55:31.000.582,=C:\Users\le_s_\Desktop\CRUD\Unit2.pas</Transaction>
-    <Transaction>2025/03/28 00:56:22.000.862,C:\Users\le_s_\Desktop\CRUD\TelaCadastroProduto.pas=C:\Users\le_s_\Desktop\CRUD\Unit2.pas</Transaction>
     <Transaction>2025/03/28 00:56:22.000.862,C:\Users\le_s_\Desktop\CRUD\TelaCadastroProduto.dfm=C:\Users\le_s_\Desktop\CRUD\Unit2.dfm</Transaction>
+    <Transaction>2025/03/28 00:56:22.000.862,C:\Users\le_s_\Desktop\CRUD\TelaCadastroProduto.pas=C:\Users\le_s_\Desktop\CRUD\Unit2.pas</Transaction>
     <Transaction>2025/03/29 04:57:08.000.209,C:\Users\le_s_\Desktop\CRUD\TelaCadastroProduto.pas=</Transaction>
     <Transaction>2025/03/29 04:57:16.000.039,=C:\Users\le_s_\Desktop\CRUD\Unit2.pas</Transaction>
-    <Transaction>2025/03/29 04:57:30.000.609,C:\Users\le_s_\Desktop\CRUD\Unit2.pas=C:\Users\le_s_\Desktop\CRUD\FrmCadastroCliente.pas</Transaction>
     <Transaction>2025/03/29 04:57:30.000.609,C:\Users\le_s_\Desktop\CRUD\Unit2.dfm=C:\Users\le_s_\Desktop\CRUD\FrmCadastroCliente.dfm</Transaction>
+    <Transaction>2025/03/29 04:57:30.000.609,C:\Users\le_s_\Desktop\CRUD\Unit2.pas=C:\Users\le_s_\Desktop\CRUD\FrmCadastroCliente.pas</Transaction>
     <Transaction>2025/03/30 03:41:12.000.986,=C:\Users\le_s_\Desktop\CRUD\Unit3.pas</Transaction>
     <Transaction>2025/03/30 03:54:10.000.466,=C:\Users\le_s_\Desktop\CRUD\Unit3.pas</Transaction>
     <Transaction>2025/03/30 03:54:19.000.553,C:\Users\le_s_\Desktop\CRUD\FrmBuscaProduto.pas=C:\Users\le_s_\Desktop\CRUD\Unit3.pas</Transaction>
     <Transaction>2025/03/30 03:54:19.000.553,C:\Users\le_s_\Desktop\CRUD\FrmBuscaProduto.dfm=C:\Users\le_s_\Desktop\CRUD\Unit3.dfm</Transaction>
     <Transaction>2025/03/30 04:53:39.000.732,=C:\Users\le_s_\Desktop\CRUD\Unit4.pas</Transaction>
-    <Transaction>2025/03/30 04:54:06.000.632,C:\Users\le_s_\Desktop\CRUD\Unit4.pas=C:\Users\le_s_\Desktop\CRUD\FrmCadastroProduto.pas</Transaction>
     <Transaction>2025/03/30 04:54:06.000.632,C:\Users\le_s_\Desktop\CRUD\Unit4.dfm=C:\Users\le_s_\Desktop\CRUD\FrmCadastroProduto.dfm</Transaction>
+    <Transaction>2025/03/30 04:54:06.000.632,C:\Users\le_s_\Desktop\CRUD\Unit4.pas=C:\Users\le_s_\Desktop\CRUD\FrmCadastroProduto.pas</Transaction>
     <Transaction>2025/04/06 23:45:55.000.560,C:\Users\le_s_\Desktop\CRUD\FrmCadastrar.pas=</Transaction>
     <Transaction>2025/06/16 22:01:55.000.746,=C:\Users\le_s_\Desktop\CRUD\Unit1.pas</Transaction>
     <Transaction>2025/06/16 22:02:32.000.924,=C:\Users\le_s_\Desktop\CRUD\Unit5.pas</Transaction>
     <Transaction>2025/06/16 22:03:16.000.855,C:\Users\le_s_\Desktop\CRUD\Unit5.pas=C:\Users\le_s_\Desktop\CRUD\FrmAlteraCliente.pas</Transaction>
     <Transaction>2025/06/16 22:03:16.000.855,C:\Users\le_s_\Desktop\CRUD\Unit5.dfm=C:\Users\le_s_\Desktop\CRUD\FrmAlteraCliente.dfm</Transaction>
     <Transaction>2025/07/01 23:13:44.000.838,=C:\Fontes\projetos\CRUD\Unit5.pas</Transaction>
-    <Transaction>2025/07/01 23:14:05.000.637,C:\Fontes\projetos\CRUD\FrmLogin.pas=C:\Fontes\projetos\CRUD\Unit5.pas</Transaction>
     <Transaction>2025/07/01 23:14:05.000.637,C:\Fontes\projetos\CRUD\FrmLogin.dfm=C:\Fontes\projetos\CRUD\Unit5.dfm</Transaction>
+    <Transaction>2025/07/01 23:14:05.000.637,C:\Fontes\projetos\CRUD\FrmLogin.pas=C:\Fontes\projetos\CRUD\Unit5.pas</Transaction>
+    <Transaction>2025/07/02 22:29:31.000.879,=C:\Fontes\projetos\CRUD\FrmAlteraCliente.pas</Transaction>
+    <Transaction>2025/07/02 22:29:35.000.321,=C:\Fontes\projetos\CRUD\FrmBuscaProduto.pas</Transaction>
+    <Transaction>2025/07/02 22:29:35.000.132,=C:\Fontes\projetos\CRUD\FrmBuscaCliente.pas</Transaction>
+    <Transaction>2025/07/02 22:29:35.000.528,=C:\Fontes\projetos\CRUD\FrmCadastrar.pas</Transaction>
+    <Transaction>2025/07/02 22:29:36.000.521,=C:\Fontes\projetos\CRUD\FrmCadastroCliente.pas</Transaction>
+    <Transaction>2025/07/02 22:29:37.000.562,=C:\Fontes\projetos\CRUD\FrmCadastroProduto.pas</Transaction>
   </Transactions>
 </BorlandProject>

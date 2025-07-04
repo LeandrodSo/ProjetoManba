@@ -2,7 +2,13 @@
 
 uses
   Vcl.Forms,
-  FrmLogin in 'FrmLogin.pas' {TFrmLogin},
+  FrmAlteraCliente in 'FrmAlteraCliente.pas' {FrmAlteraCliente},
+  FrmBuscaCliente in 'FrmBuscaCliente.pas' {BuscaCliente},
+  FrmBuscaProduto in 'FrmBuscaProduto.pas' {FrmBuscaProduto},
+  FrmCadastrar in 'FrmCadastrar.pas' {FrmEditaProduto},
+  FrmCadastroCliente in 'FrmCadastroCliente.pas' {FrmCadastroCliente},
+  FrmCadastroProduto in 'FrmCadastroProduto.pas' {FrmCadastroProduto},
+  FrmLogin in 'FrmLogin.pas' {FrmLogin},
   FrmPrincipal in 'FrmPrincipal.pas' {FrmInicio};
 
 {$R *.res}
@@ -24,7 +30,10 @@ begin
   if Autentica = 1 then
   begin
     Application.CreateForm(TFrmInicio, FrmInicio);
-    Application.Run;
+  Application.CreateForm(TBuscaCliente, BuscaCliente);
+  Application.CreateForm(TFrmEditaProduto, FrmEditaProduto);
+  Application.CreateForm(TFrmInicio, FrmInicio);
+  Application.Run;
   end
   else
     Application.Terminate;

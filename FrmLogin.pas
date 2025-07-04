@@ -1,4 +1,4 @@
-unit FrmLogin;
+    unit FrmLogin;
 
 interface
 
@@ -15,13 +15,15 @@ type
   TFrmLogin = class(TForm)
     EdtUsuario: TEdit;
     EdtSenha: TEdit;
-    Button1: TButton;
+    BtnLogin: TButton;
     LblUsuario: TLabel;
     LblSenha: TLabel;
     QLogin: TFDQuery;
     FDConnection1: TFDConnection;
     procedure ValidaLogin;
-    procedure Button1Click(Sender: TObject);
+    procedure BtnLoginClick(Sender: TObject);
+    procedure EdtUsuarioKeyPress(Sender: TObject; var Key: Char);
+    procedure EdtSenhaKeyPress(Sender: TObject; var Key: Char);
   private
     { Private declarations }
   public
@@ -38,14 +40,25 @@ uses FrmPrincipal;
 
 {$R *.dfm}
 
-function GerarHashSenha(const Senha: string): string;
-begin
-  Result := THashSHA2.GetHashString(Senha);
-end;
-
-procedure TFrmLogin.Button1Click(Sender: TObject);
+procedure TFrmLogin.BtnLoginClick(Sender: TObject);
 begin
   ValidaLogin;
+end;
+
+procedure TFrmLogin.EdtSenhaKeyPress(Sender: TObject; var Key: Char);
+begin
+ if Key = #13 then // 13 é o código da tecla Enter
+  begin
+    BtnLogin.SetFocus;
+  end;
+end;
+
+procedure TFrmLogin.EdtUsuarioKeyPress(Sender: TObject; var Key: Char);
+begin
+ if Key = #13 then // 13 é o código da tecla Enter
+  begin
+    EdtSenha.SetFocus;
+  end;
 end;
 
 procedure TFrmLogin.ValidaLogin;
@@ -53,8 +66,9 @@ var
   LUsuario, LSenhaHash: string;
 begin
   LUsuario := Trim(EdtUsuario.Text);
-  LSenhaHash :=  Trim(EdtSenha.Text);
-  //GerarHashSenha(Trim(EdtSenha.Text));
+
+  // Aplicando SHA256 na senha digitada
+  LSenhaHash := THashSHA2.GetHashString(Trim(EdtSenha.Text), SHA256);
 
   QLogin.Close;
   QLogin.SQL.Text :=
@@ -63,17 +77,15 @@ begin
   QLogin.ParamByName('senha').AsString := LSenhaHash;
   QLogin.Open;
 
- if not QLogin.IsEmpty then
-begin
-  ShowMessage('Bem-vindo, ' + QLogin.FieldByName('no_completo').AsString + '!');
-  Autentica := 1;
-  Close;
-end
+  if not QLogin.IsEmpty then
+  begin
+    Autentica := 1;
+    Close;
+  end
   else
   begin
     ShowMessage('Usuário ou senha inválidos.');
   end;
 end;
-
 
 end.
